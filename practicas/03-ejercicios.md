@@ -32,7 +32,13 @@
     - [Ejercicio 28: Estados de un Pedido Online](#ejercicio-28-estados-de-un-pedido-online)
     - [Ejercicio 29: Reloj Digital (Modos)](#ejercicio-29-reloj-digital-modos)
     - [Ejercicio 30: Lavadora](#ejercicio-30-lavadora)
-- [Parte 5: Ejemplos de CRUD (Para practicar)](#parte-5-ejemplos-de-crud-para-practicar)
+- [Parte 5: Diagramas de Actividad (5 Ejercicios)](#parte-5-diagramas-de-actividad-5-ejercicios)
+    - [Ejercicio 31: Matrícula en un ciclo formativo](#ejercicio-31-matrícula-en-un-ciclo-formativo)
+    - [Ejercicio 32: Pedido de comida a domicilio (Swimlanes)](#ejercicio-32-pedido-de-comida-a-domicilio-swimlanes)
+    - [Ejercicio 33: Cajero automático (Decisiones anidadas)](#ejercicio-33-cajero-automático-decisiones-anidadas)
+    - [Ejercicio 34: Compra online con carriles](#ejercicio-34-compra-online-con-carriles)
+    - [Ejercicio 35: Reinicio remoto de un PIU (Señales)](#ejercicio-35-reinicio-remoto-de-un-piu-señales)
+- [Parte 6: Ejemplos de CRUD (Para practicar)](#parte-6-ejemplos-de-crud-para-practicar)
 
 ---
 
@@ -269,7 +275,45 @@ Botón de "Pausa" que lleva al estado **Pausado** desde cualquier estado activo,
 
 ---
 
-# Parte 5: Ejemplos de CRUD (Para practicar)
+# Parte 5: Diagramas de Actividad (5 Ejercicios)
+
+*Instrucciones:* Dibuja el diagrama de actividad (inicio, acciones, decisiones, bifurcaciones/unión, carriles y señales) para cada proceso. Usa `flowchart TD` en Mermaid. Recuerda del Punto 06: un rombo es una **decisión** (una sola rama continúa), una barra es una **bifurcación** (todas las ramas continúan en paralelo) y los carriles (`subgraph`) reparten quién hace cada cosa.
+
+> 💡 **Consejo:** los cinco ejercicios traen su **solución de ejemplo** en `ejemplos/resueltas/NN/solucion.md`. Intenta dibujar el tuyo antes de abrirla.
+
+### Ejercicio 31: Matrícula en un ciclo formativo
+
+Un alumno solicita plaza en un ciclo con plazas limitadas. El proceso es: el alumno entrega la documentación y el sistema la revisa; si es incorrecta, se la devuelve y el alumno puede corregirla (bucle). Si hay plazas, se le asigna grupo; si no, pasa a lista de espera. Después, el alumno paga las tasas: si paga, la matrícula queda **confirmada**; si no paga en 7 días, se **anula**.
+
+* *Pistas:* identifica las decisiones (¿documentación correcta?, ¿hay plazas?, ¿paga a tiempo?) y no olvides fusionar las ramas antes del final.
+
+### Ejercicio 32: Pedido de comida a domicilio (Swimlanes)
+
+Una app tipo Glovo recibe un pedido. A partir de ahí, dos cosas ocurren **en paralelo**: el restaurante cocina el pedido y el repartidor se desplaza hasta el restaurante. Cuando **ambas** terminan, el repartidor recoge la comida y la entrega al cliente. Si al principio no hay repartidor disponible, el sistema intenta asignar otro o cancela el pedido.
+
+* *Pistas:* usa tres carriles (Cliente, Restaurante, Repartidor), un nodo de bifurcación antes de las tareas paralelas y uno de unión antes de la entrega.
+
+### Ejercicio 33: Cajero automático (Decisiones anidadas)
+
+El cliente introduce la tarjeta y el cajero pide el PIN. Si el PIN es incorrecto, lo repite hasta 3 veces; al tercer fallo, retiene la tarjeta y termina. Si el PIN es correcto, el cliente elige «sacar dinero»: introduce la cantidad, el cajero comprueba el saldo y, si hay suficiente, entrega el dinero e imprime el ticket; si no, muestra un aviso y vuelve a pedir la cantidad.
+
+* *Pistas:* un bucle para los 3 intentos del PIN y otro para repetir la cantidad. Piensa qué decisión va dentro de cuál.
+
+### Ejercicio 34: Compra online con carriles
+
+El cliente de una tienda online añade productos al carrito y confirma el pago con tarjeta. En ese momento el sistema, **en paralelo**, comprueba el stock de los productos y pide al banco que autorice el pago. Si alguna de las dos cosas falla, se cancela la compra y se avisa al cliente; si ambas van bien, se prepara el envío y se confirma el pedido.
+
+* *Pistas:* tres carriles (Cliente, Tienda, Banco). La bifurcación tiene dos ramas y la unión espera a las dos: ¿qué pasa si una falla?
+
+### Ejercicio 35: Reinicio remoto de un PIU (Señales)
+
+El gestor del sistema detecta que un punto de información (PIU) responde con «error de memoria». Entonces le envía una **señal** de reinicio. El PIU la recibe, se reinicia y, al arrancar, envía una **señal** «online» de vuelta. Si el gestor no recibe esa señal en 2 minutos, avisa al técnico de mantenimiento.
+
+* *Pistas:* los nodos de envío y recepción de señal son rectángulos con la esquina en pico (en Mermaid no son estándar: anótalos en el texto del nodo, por ejemplo `Enviar señal: reinicio`). Usa una decisión para «¿responde a tiempo?».
+
+---
+
+# Parte 6: Ejemplos de CRUD (Para practicar)
 
 *Nota Teórica:* CRUD es el acrónimo de **Create, Read, Update, Delete**. En UML (Casos de Uso), suele representarse como un único caso de uso llamado "Gestionar [Entidad]" o desglosado en 4 si la lógica es muy distinta.
 

@@ -1,6 +1,6 @@
 # Práctica 1: test de autoevaluación
 
-> 💡 **Punto de partida:** ¿De verdad has interiorizado los diagramas de comportamiento o solo los has leído? Este test de 50 preguntas tipo test lo comprueba en 10 minutos.
+> 💡 **Punto de partida:** ¿De verdad has interiorizado los diagramas de comportamiento o solo los has leído? Este test de 55 preguntas tipo test lo comprueba en 10 minutos.
 
 **Instrucciones:** marca una sola opción por pregunta sin mirar los apuntes. Cuando termines, corrige con la [clave de respuestas](#clave-de-respuestas) que hay al final y vuelve a los Puntos del temario donde falles: el número de pregunta te dice qué bloque repasar.
 
@@ -304,6 +304,37 @@ B) Creative Commons Reconocimiento-NoComercial-CompartirIgual.
 C) Licencia MIT.
 D) Dominio Público.
 
+**51. ¿Qué elemento de un diagrama de actividad representa una barra gruesa de la que salen todas las ramas a la vez?**
+A) Un rombo de decisión.
+B) Una bifurcación (fork).
+C) Un nodo final.
+D) Una señal.
+
+**52. ¿Cuál es la diferencia principal entre una decisión y una bifurcación en un diagrama de actividad?**
+A) La decisión es opcional y la bifurcación obligatoria.
+B) En la decisión solo continúa una rama; en la bifurcación, todas a la vez.
+C) La bifurcación solo existe en los diagramas de secuencia.
+D) No hay ninguna diferencia.
+
+**53. ¿Para qué sirven los swimlanes (particiones) en un diagrama de actividad?**
+A) Para repartir responsabilidades indicando quién hace cada acción.
+B) Para pintar los colores del diagrama.
+C) Para medir el tiempo de ejecución.
+D) Para definir las tablas de la base de datos.
+
+**54. ¿Qué representa un nodo con la esquina en pico (forma de flecha) en un diagrama de actividad?**
+A) Un ciclo repetitivo.
+B) Una señal enviada o recibida.
+C) Una decisión.
+D) Un carril.
+
+**55. En Mermaid, ¿qué tipo de diagrama se usa para dibujar un diagrama de actividad?**
+A) `sequenceDiagram`.
+B) `classDiagram`.
+C) `flowchart TD`.
+D) `stateDiagram-v2`.
+
+
 
 ## Clave de respuestas
 
@@ -314,6 +345,7 @@ D) Dominio Público.
 21-B · 22-B · 23-B · 24-C · 25-C · 26-B · 27-B · 28-C · 29-B · 30-B
 31-B · 32-A · 33-B · 34-B · 35-B · 36-B · 37-B · 38-C · 39-B · 40-B
 41-B · 42-C · 43-C · 44-B · 45-B · 46-B · 47-B · 48-B · 49-B · 50-B
+51-B · 52-B · 53-A · 54-B · 55-C
 
 **Qué repasar según el bloque de preguntas:**
 
@@ -326,4 +358,5 @@ D) Dominio Público.
 | 27–32, 47, 49 | Estados: inicial/final, guardas, acciones, sub-estados | [Punto 05](../05-estados.md) |
 | 33–37, 48 | Trazabilidad: las 4 reglas de oro | [Punto 07](../07-trazabilidad.md) |
 | 38–46, 50 | Herramientas, licencia y repaso general | [Punto 01](../01-introduccion.md) y [Punto 08](../08-resumen.md) |
+| 51–55 | Actividades: decisión, bifurcación, swimlanes, señales | [Punto 06](../06-actividades.md) |
 

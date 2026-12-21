@@ -26,4 +26,6 @@
 
 10. **Implementación de operaciones CRUD mediante diagramas de interacción:** explora el flujo técnico de un repositorio (como `ProductoRepository`) al ejecutar una operación de **GetById o Update**. ¿Cómo ayuda el uso de fragmentos **alt** y **mensajes de retorno** a visualizar la lógica de manejo de errores antes de la codificación?
 
+11. **Actividades frente a secuencia:** compara un diagrama de secuencia y uno de actividad para el mismo escenario (por ejemplo, «retirar efectivo» en un cajero). ¿Qué muestra cada uno que el otro no muestra, y cuándo te decantarías por un diagrama de actividad (CCEE e) frente a uno de secuencia (CCEE c)?
+
 > 💡 **Consejo:** la pregunta 4 es la más útil para tus proyectos: la respuesta corta es «enum si los estados y transiciones son simples y fijos; patrón State si cada estado tiene comportamiento propio y crecerá». Argumenta con un ejemplo de tu solución de `GestionAcademica`.

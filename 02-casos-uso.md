@@ -267,7 +267,7 @@ La tabla siguiente resume quién hace qué, qué incluye y qué extiende en este
 | Administrador | Modificar producto | Buscar producto | -                               |
 | Cliente       | Realizar pedido    | Pagar           | -                               |
 | -             | Pagar              | -               | Pago PayPal, pago transferencia |
-| Pago PayPal   | -                  | -               | Pagar                           |
+| PayPal (externo) | Pago PayPal     | -               | -                               |
 
 > 📝 **Nota:** Fíjate cómo el administrador solo puede crear y modificar productos (eliminarlos también sería correcto añadirlo). El cliente puede realizar pedidos. El caso de uso *Pagar* está **incluido** dentro de *Realizar pedido* porque no tiene sentido pedir sin pagar. Los diferentes métodos de pago (PayPal, transferencia) **extienden** el caso de uso base *Pagar*.
 
