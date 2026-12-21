@@ -1,0 +1,40 @@
+# Compilación de .NET
+bin/
+obj/
+out/
+
+# Scripts locales
+*.sh
+
+# Documentación pesada, multimedia y material antiguo (no se sube)
+/docs
+/multimedia
+/ejemplos
+
+# IDEs y sistema
+.DS_Store
+.idea/
+.vs/
+.vscode/
+*.sln.iml
+*.DotSettings.user
+
+# Archivos temporales
+*.user
+*.suo
+*.userprefs
+*.log
+*.cache
+*.pdb
+*.tmp
+*.bak
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+artifacts/
+
+# Publicaciones
+publish/
+TestResults/
