@@ -9,12 +9,12 @@
     - [Ejercicio 8: Gestión de Calificaciones Académicas](#ejercicio-8-gestión-de-calificaciones-académicas)
     - [Ejercicio 9: Máquina Expendedora Inteligente](#ejercicio-9-máquina-expendedora-inteligente)
     - [Ejercicio 10: Clínica Veterinaria (Citas y CRUD)](#ejercicio-10-clínica-veterinaria-citas-y-crud)
-- [Parte 2: Descripciones de Casos de Uso (5 Ejercicios)](#parte-2-descripciones-de-casos-de-uso-5-ejercicios)
-    - [Ejercicio 11: Descripción de "Realizar Compra" (Tienda Online)](#ejercicio-11-descripción-de-realizar-compra-tienda-online)
-    - [Ejercicio 12: Descripción de "Alquilar Piso" (Gestión Fincas)](#ejercicio-12-descripción-de-alquilar-piso-gestión-fincas)
-    - [Ejercicio 13: Descripción de "Retirar Efectivo" (Cajero Automático)](#ejercicio-13-descripción-de-retirar-efectivo-cajero-automático)
-    - [Ejercicio 14: Descripción de "Instalación de PIU" (Universidad)](#ejercicio-14-descripción-de-instalación-de-piu-universidad)
-    - [Ejercicio 15: Descripción de "Poner Notas" (Calificaciones)](#ejercicio-15-descripción-de-poner-notas-calificaciones)
+- [Parte 2: Diagramas de Actividad (5 Ejercicios)](#parte-2-diagramas-de-actividad-5-ejercicios)
+    - [Ejercicio 11: Compra online con carriles](#ejercicio-11-compra-online-con-carriles)
+    - [Ejercicio 12: Cajero automático (decisiones anidadas)](#ejercicio-12-cajero-automático-decisiones-anidadas)
+    - [Ejercicio 13: Matrícula en un ciclo formativo](#ejercicio-13-matrícula-en-un-ciclo-formativo)
+    - [Ejercicio 14: Reinicio remoto de un PIU (señales)](#ejercicio-14-reinicio-remoto-de-un-piu-señales)
+    - [Ejercicio 15: Pedido de comida a domicilio (swimlanes)](#ejercicio-15-pedido-de-comida-a-domicilio-swimlanes)
 - [Parte 3: Diagramas de Secuencia del Sistema (10 Ejercicios)](#parte-3-diagramas-de-secuencia-del-sistema-10-ejercicios)
     - [Ejercicio 16: Comprar una Lata de Refresco](#ejercicio-16-comprar-una-lata-de-refresco)
     - [Ejercicio 17: Partida de "Las Siete y Media"](#ejercicio-17-partida-de-las-siete-y-media)
@@ -32,19 +32,15 @@
     - [Ejercicio 28: Estados de un Pedido Online](#ejercicio-28-estados-de-un-pedido-online)
     - [Ejercicio 29: Reloj Digital (Modos)](#ejercicio-29-reloj-digital-modos)
     - [Ejercicio 30: Lavadora](#ejercicio-30-lavadora)
-- [Parte 5: Diagramas de Actividad (5 Ejercicios)](#parte-5-diagramas-de-actividad-5-ejercicios)
-    - [Ejercicio 31: Matrícula en un ciclo formativo](#ejercicio-31-matrícula-en-un-ciclo-formativo)
-    - [Ejercicio 32: Pedido de comida a domicilio (Swimlanes)](#ejercicio-32-pedido-de-comida-a-domicilio-swimlanes)
-    - [Ejercicio 33: Cajero automático (Decisiones anidadas)](#ejercicio-33-cajero-automático-decisiones-anidadas)
-    - [Ejercicio 34: Compra online con carriles](#ejercicio-34-compra-online-con-carriles)
-    - [Ejercicio 35: Reinicio remoto de un PIU (Señales)](#ejercicio-35-reinicio-remoto-de-un-piu-señales)
-- [Parte 6: Ejemplos de CRUD (Para practicar)](#parte-6-ejemplos-de-crud-para-practicar)
+- [Parte 5: Ejemplos de CRUD (Para practicar)](#parte-5-ejemplos-de-crud-para-practicar)
 
 ---
 
 # Parte 1: Diagramas de Casos de Uso (10 Ejercicios)
 
 *Instrucciones:* Para cada ejercicio, identifica los **Actores**, los **Casos de Uso** y las relaciones **<<include>>** (obligatorio/siempre ocurre) y **<<extend>>** (opcional/excepción). Dibuja el diagrama correspondiente.
+
+> 📝 **Nota:** las soluciones de los ejercicios 1 y 3 están en `ejemplos/resueltas/`. Además del diagrama, para los ejercicios 1, 3, 6, 8 y 10 redacta el **flujo de eventos** del caso de uso principal (escenario principal y flujos alternativos), con la plantilla del Punto 03.
 
 ### Ejercicio 1: La Tienda Online "CyberShop" (Carrito de Compra)
 
@@ -130,36 +126,41 @@ Al finalizar la consulta, se genera el cobro. **"Cobrar Consulta"** puede hacers
 
 ---
 
-# Parte 2: Descripciones de Casos de Uso (5 Ejercicios)
+# Parte 2: Diagramas de Actividad (5 Ejercicios)
 
-*Instrucciones:* Para los siguientes escenarios (basados en los diagramas anteriores), redacta el **Flujo de Eventos** (Escenario Principal y Flujos Alternativos/Excepciones).
+*Instrucciones:* Dibuja el diagrama de actividad (inicio, acciones, decisiones, bifurcaciones/unión, carriles y señales) para cada proceso. Usa `flowchart TD` en Mermaid. Recuerda del Punto 06: un rombo es una **decisión** (una sola rama continúa), una barra es una **bifurcación** (todas las ramas continúan en paralelo) y los carriles (`subgraph`) reparten quién hace cada cosa.
 
-### Ejercicio 11: Descripción de "Realizar Compra" (Tienda Online)
+> 💡 **Consejo:** los cinco ejercicios traen su **solución de ejemplo** en `ejemplos/resueltas/NN/solucion.md`. Intenta dibujar el tuyo antes de abrirla.
 
-Detalla los pasos desde que el usuario pulsa "Comprar" en el carrito hasta que sale el mensaje de éxito.
+### Ejercicio 11: Compra online con carriles
 
-* *Pistas:* Incluye la verificación de stock, el login si no estaba logueado, y el fallo en el pago con tarjeta.
+El cliente de una tienda online añade productos al carrito y confirma el pago con tarjeta. En ese momento el sistema, **en paralelo**, comprueba el stock de los productos y pide al banco que autorice el pago. Si alguna de las dos cosas falla, se cancela la compra y se avisa al cliente; si ambas van bien, se prepara el envío y se confirma el pedido.
 
-### Ejercicio 12: Descripción de "Alquilar Piso" (Gestión Fincas)
-Detalla cómo un inquilino alquila un piso.
+* *Pistas:* tres carriles (Cliente, Tienda, Banco). La bifurcación tiene dos ramas y la unión espera a las dos: ¿qué pasa si una falla?
 
-* *Pistas:* El inquilino se identifica, selecciona el piso, el sistema valida que está libre, se registra el contrato. ¿Qué pasa si el aval bancario no es válido?
+### Ejercicio 12: Cajero automático (decisiones anidadas)
 
-### Ejercicio 13: Descripción de "Retirar Efectivo" (Cajero Automático)
+El cliente introduce la tarjeta y el cajero pide el PIN. Si el PIN es incorrecto, lo repite hasta 3 veces; al tercer fallo, retiene la tarjeta y termina. Si el PIN es correcto, el cliente elige «sacar dinero»: introduce la cantidad, el cajero comprueba el saldo y, si hay suficiente, entrega el dinero e imprime el ticket; si no, muestra un aviso y vuelve a pedir la cantidad.
 
-Detalla la interacción física y del sistema.
+* *Pistas:* un bucle para los 3 intentos del PIN y otro para repetir la cantidad. Piensa qué decisión va dentro de cuál.
 
-* *Pistas:* Introducir tarjeta, pedir PIN, validar PIN, pedir monto, validar saldo, entregar dinero, imprimir ticket. Excepción: PIN incorrecto 3 veces.
+### Ejercicio 13: Matrícula en un ciclo formativo
 
-### Ejercicio 14: Descripción de "Instalación de PIU" (Universidad)
-El Administrador decide poner un punto de información en una facultad.
+Un alumno solicita plaza en un ciclo con plazas limitadas. El proceso es: el alumno entrega la documentación y el sistema la revisa; si es incorrecta, se la devuelve y el alumno puede corregirla (bucle). Si hay plazas, se le asigna grupo; si no, pasa a lista de espera. Después, el alumno paga las tasas: si paga, la matrícula queda **confirmada**; si no paga en 7 días, se **anula**.
 
-* *Pistas:* Seleccionar facultad, verificar que no existe ya uno de ese tipo (regla de negocio), activar contenidos iniciales.
+* *Pistas:* identifica las decisiones (¿documentación correcta?, ¿hay plazas?, ¿paga a tiempo?) y no olvides fusionar las ramas antes del final.
 
-### Ejercicio 15: Descripción de "Poner Notas" (Calificaciones)
-El profesor entra al acta digital.
+### Ejercicio 14: Reinicio remoto de un PIU (señales)
 
-* *Pistas:* Selecciona asignatura y grupo, el sistema muestra lista de alumnos, profesor introduce nota numérica. Uso opcional de la calculadora interna para hacer la media. Guardado de datos.
+El gestor del sistema detecta que un punto de información (PIU) responde con «error de memoria». Entonces le envía una **señal** de reinicio. El PIU la recibe, se reinicia y, al arrancar, envía una **señal** «online» de vuelta. Si el gestor no recibe esa señal en 2 minutos, avisa al técnico de mantenimiento.
+
+* *Pistas:* los nodos de envío y recepción de señal son rectángulos con la esquina en pico (en Mermaid no son estándar: anótalos en el texto del nodo, por ejemplo `Enviar señal: reinicio`). Usa una decisión para «¿responde a tiempo?».
+
+### Ejercicio 15: Pedido de comida a domicilio (swimlanes)
+
+Una app tipo Glovo recibe un pedido. A partir de ahí, dos cosas ocurren **en paralelo**: el restaurante cocina el pedido y el repartidor se desplaza hasta el restaurante. Cuando **ambas** terminan, el repartidor recoge la comida y la entrega al cliente. Si al principio no hay repartidor disponible, el sistema intenta asignar otro o cancela el pedido.
+
+* *Pistas:* usa tres carriles (Cliente, Restaurante, Repartidor), un nodo de bifurcación antes de las tareas paralelas y uno de unión antes de la entrega.
 
 ---
 
@@ -275,45 +276,7 @@ Botón de "Pausa" que lleva al estado **Pausado** desde cualquier estado activo,
 
 ---
 
-# Parte 5: Diagramas de Actividad (5 Ejercicios)
-
-*Instrucciones:* Dibuja el diagrama de actividad (inicio, acciones, decisiones, bifurcaciones/unión, carriles y señales) para cada proceso. Usa `flowchart TD` en Mermaid. Recuerda del Punto 06: un rombo es una **decisión** (una sola rama continúa), una barra es una **bifurcación** (todas las ramas continúan en paralelo) y los carriles (`subgraph`) reparten quién hace cada cosa.
-
-> 💡 **Consejo:** los cinco ejercicios traen su **solución de ejemplo** en `ejemplos/resueltas/NN/solucion.md`. Intenta dibujar el tuyo antes de abrirla.
-
-### Ejercicio 31: Matrícula en un ciclo formativo
-
-Un alumno solicita plaza en un ciclo con plazas limitadas. El proceso es: el alumno entrega la documentación y el sistema la revisa; si es incorrecta, se la devuelve y el alumno puede corregirla (bucle). Si hay plazas, se le asigna grupo; si no, pasa a lista de espera. Después, el alumno paga las tasas: si paga, la matrícula queda **confirmada**; si no paga en 7 días, se **anula**.
-
-* *Pistas:* identifica las decisiones (¿documentación correcta?, ¿hay plazas?, ¿paga a tiempo?) y no olvides fusionar las ramas antes del final.
-
-### Ejercicio 32: Pedido de comida a domicilio (Swimlanes)
-
-Una app tipo Glovo recibe un pedido. A partir de ahí, dos cosas ocurren **en paralelo**: el restaurante cocina el pedido y el repartidor se desplaza hasta el restaurante. Cuando **ambas** terminan, el repartidor recoge la comida y la entrega al cliente. Si al principio no hay repartidor disponible, el sistema intenta asignar otro o cancela el pedido.
-
-* *Pistas:* usa tres carriles (Cliente, Restaurante, Repartidor), un nodo de bifurcación antes de las tareas paralelas y uno de unión antes de la entrega.
-
-### Ejercicio 33: Cajero automático (Decisiones anidadas)
-
-El cliente introduce la tarjeta y el cajero pide el PIN. Si el PIN es incorrecto, lo repite hasta 3 veces; al tercer fallo, retiene la tarjeta y termina. Si el PIN es correcto, el cliente elige «sacar dinero»: introduce la cantidad, el cajero comprueba el saldo y, si hay suficiente, entrega el dinero e imprime el ticket; si no, muestra un aviso y vuelve a pedir la cantidad.
-
-* *Pistas:* un bucle para los 3 intentos del PIN y otro para repetir la cantidad. Piensa qué decisión va dentro de cuál.
-
-### Ejercicio 34: Compra online con carriles
-
-El cliente de una tienda online añade productos al carrito y confirma el pago con tarjeta. En ese momento el sistema, **en paralelo**, comprueba el stock de los productos y pide al banco que autorice el pago. Si alguna de las dos cosas falla, se cancela la compra y se avisa al cliente; si ambas van bien, se prepara el envío y se confirma el pedido.
-
-* *Pistas:* tres carriles (Cliente, Tienda, Banco). La bifurcación tiene dos ramas y la unión espera a las dos: ¿qué pasa si una falla?
-
-### Ejercicio 35: Reinicio remoto de un PIU (Señales)
-
-El gestor del sistema detecta que un punto de información (PIU) responde con «error de memoria». Entonces le envía una **señal** de reinicio. El PIU la recibe, se reinicia y, al arrancar, envía una **señal** «online» de vuelta. Si el gestor no recibe esa señal en 2 minutos, avisa al técnico de mantenimiento.
-
-* *Pistas:* los nodos de envío y recepción de señal son rectángulos con la esquina en pico (en Mermaid no son estándar: anótalos en el texto del nodo, por ejemplo `Enviar señal: reinicio`). Usa una decisión para «¿responde a tiempo?».
-
----
-
-# Parte 6: Ejemplos de CRUD (Para practicar)
+# Parte 5: Ejemplos de CRUD (Para practicar)
 
 *Nota Teórica:* CRUD es el acrónimo de **Create, Read, Update, Delete**. En UML (Casos de Uso), suele representarse como un único caso de uso llamado "Gestionar [Entidad]" o desglosado en 4 si la lógica es muy distinta.
 
