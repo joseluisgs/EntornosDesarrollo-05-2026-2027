@@ -1,8 +1,25 @@
-﻿# Práctica 1: test de conocimientos
+﻿- [Práctica 1: test de conocimientos](#práctica-1-test-de-conocimientos)
+  - [Bloque 1: fundamentos del modelado de comportamiento](#bloque-1-fundamentos-del-modelado-de-comportamiento)
+  - [Bloque 2: casos de uso y narrativa](#bloque-2-casos-de-uso-y-narrativa)
+  - [Bloque 3: diagramas de secuencia](#bloque-3-diagramas-de-secuencia)
+  - [Bloque 4: diagramas de estados](#bloque-4-diagramas-de-estados)
+  - [Bloque 5: trazabilidad y herramientas](#bloque-5-trazabilidad-y-herramientas)
+  - [Bloque 6: diagramas de actividad](#bloque-6-diagramas-de-actividad)
+
+
+# Práctica 1: test de conocimientos
 
 > 💡 **Punto de partida:** ¿De verdad has interiorizado los diagramas de comportamiento o solo los has leído? Este test de 50 preguntas tipo test lo comprueba en 10 minutos.
 
-**Instrucciones:** marca una sola opción por pregunta sin mirar los apuntes. Cuando termines, corrige con la [clave de respuestas](#clave-de-respuestas) que hay al final y vuelve a los Puntos del temario donde falles: el número de pregunta te dice qué bloque repasar.
+**Objetivos de aprendizaje:**
+
+- Repasar los diagramas de comportamiento de UML
+- Detectar en qué bloques necesitas volver a leer antes del examen
+- Familiarizarte con el formato de preguntas de opción múltiple
+
+**Instrucciones:** lee cada pregunta con calma y marca la única opción correcta sin mirar los apuntes. Cuando termines, vuelve a los puntos del temario donde hayas dudado.
+
+## Bloque 1: fundamentos del modelado de comportamiento
 
 **1. ¿Qué aspecto del software modelan los diagramas de comportamiento?**
 A) La estructura estática y los atributos de las clases.
@@ -33,6 +50,8 @@ A) Photoshop.
 B) Excel.
 C) Mermaid.
 D) Word.
+
+## Bloque 2: casos de uso y narrativa
 
 **6. ¿Cuál es el propósito principal del Diagrama de Casos de Uso?**
 A) Mostrar cómo se implementan los métodos en C#.
@@ -112,6 +131,8 @@ B) Que el actor vuelve a un paso exacto del flujo tras corregir el error.
 C) Que el caso de uso termina sin éxito.
 D) Que se reinicia la base de datos.
 
+## Bloque 3: diagramas de secuencia
+
 **19. ¿Qué modela principalmente el Diagrama de Secuencia?**
 A) La estructura de las carpetas del proyecto.
 B) La lógica de ejecución y el orden temporal de los mensajes entre objetos.
@@ -160,6 +181,8 @@ B) Buscar un objeto específico, manejando si existe o no.
 C) Borrar todos los datos de la tabla.
 D) Actualizar la contraseña del administrador.
 
+## Bloque 4: diagramas de estados
+
 **27. ¿Qué describe el Diagrama de Estados?**
 A) Los roles de los usuarios en el sistema.
 B) Los estados por los que pasa un objeto y las transiciones entre ellos.
@@ -195,6 +218,8 @@ A) Un estado que contiene otros estados dentro de él.
 B) Un estado que pertenece a dos clases diferentes.
 C) Un estado que nunca termina.
 D) Un estado que no tiene nombre.
+
+## Bloque 5: trazabilidad y herramientas
 
 **33. ¿Qué garantiza la "Trazabilidad" entre diagramas?**
 A) Que el sistema sea más rápido.
@@ -274,6 +299,8 @@ B) Se indica el fin del caso de uso sin alcanzar la postcondición.
 C) El sistema se reinicia automáticamente.
 D) Se crea un nuevo actor.
 
+## Bloque 6: diagramas de actividad
+
 **46. ¿Qué elemento de un diagrama de actividad representa una barra gruesa de la que salen todas las ramas a la vez?**
 A) Un rombo de decisión.
 B) Una bifurcación (fork).
@@ -304,3 +331,4 @@ B) `classDiagram`.
 C) `flowchart TD`.
 D) `stateDiagram-v2`.
 
+***

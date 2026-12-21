@@ -1,8 +1,18 @@
+- [Práctica 2: preguntas de investigación y desarrollo](#práctica-2-preguntas-de-investigación-y-desarrollo)
+  - [Preguntas de investigación y desarrollo (I+D)](#preguntas-de-investigación-y-desarrollo-id)
+
+
 # Práctica 2: preguntas de investigación y desarrollo
 
 > 💡 **Punto de partida:** Un test te dice qué sabes; estas preguntas te obligan a decidir qué harías tú en un proyecto real. No hay una única respuesta correcta: hay respuestas bien argumentadas.
 
-**Instrucciones:** elige 4 de las 10 preguntas, investígalas (apuntes, documentación oficial o un pequeño experimento en Mermaid o C#) y redacta una respuesta de 5-10 líneas con un ejemplo. Cita el Punto del temario que te haya servido de base.
+**Objetivos de aprendizaje:**
+
+- Explicar con tus propias palabras los conceptos clave de la unidad
+- Comparar opciones de diseño y justificar cuál eliges
+- Investigar más allá de los apuntes
+
+**Instrucciones:** elige 4 de las 11 preguntas, investígalas (apuntes, documentación oficial o un pequeño experimento en Mermaid o C#) y redacta una respuesta de 5-10 líneas con un ejemplo. Cita el Punto del temario que te haya servido de base.
 
 ## Preguntas de investigación y desarrollo (I+D)
 

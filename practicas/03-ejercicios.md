@@ -1,4 +1,5 @@
-﻿- [Parte 1: Diagramas de Casos de Uso (10 Ejercicios)](#parte-1-diagramas-de-casos-de-uso-10-ejercicios)
+﻿- [Práctica 3: relación de ejercicios de modelado y diagramas UML](#práctica-3-relación-de-ejercicios-de-modelado-y-diagramas-uml)
+- [Parte 1: Diagramas de Casos de Uso (10 Ejercicios)](#parte-1-diagramas-de-casos-de-uso-10-ejercicios)
     - [Ejercicio 1: La Tienda Online "CyberShop" (Carrito de Compra)](#ejercicio-1-la-tienda-online-cybershop-carrito-de-compra)
     - [Ejercicio 2: Gestión de Fincas "La Urbana" (CRUD Completo)](#ejercicio-2-gestión-de-fincas-la-urbana-crud-completo)
     - [Ejercicio 3: El Cajero Automático Avanzado](#ejercicio-3-el-cajero-automático-avanzado)
@@ -33,6 +34,11 @@
     - [Ejercicio 29: Reloj Digital (Modos)](#ejercicio-29-reloj-digital-modos)
     - [Ejercicio 30: Lavadora](#ejercicio-30-lavadora)
 - [Parte 5: Ejemplos de CRUD (Para practicar)](#parte-5-ejemplos-de-crud-para-practicar)
+
+# Práctica 3: relación de ejercicios de modelado y diagramas UML
+
+> 💡 **Punto de partida:** Los enunciados son el gimnasio del analista: treinta escenarios reales para practicar los cuatro diagramas de comportamiento antes del examen.
+
 
 ---
 
