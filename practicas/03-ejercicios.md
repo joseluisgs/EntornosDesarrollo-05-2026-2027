@@ -46,7 +46,7 @@
 
 *Instrucciones:* Para cada ejercicio, identifica los **Actores**, los **Casos de Uso** y las relaciones **<<include>>** (obligatorio/siempre ocurre) y **<<extend>>** (opcional/excepción). Dibuja el diagrama correspondiente.
 
-> 📝 **Nota:** las soluciones de los ejercicios 1 y 3 están en `ejemplos/resueltas/`. Además del diagrama, para los ejercicios 1, 3, 6, 8 y 10 redacta el **flujo de eventos** del caso de uso principal (escenario principal y flujos alternativos), con la plantilla del Punto 03.
+> 📝 **Nota:** las soluciones de los ejercicios 1 y 3 están en `ejemplos/`. Además del diagrama, para los ejercicios 1, 3, 6, 8 y 10 redacta el **flujo de eventos** del caso de uso principal (escenario principal y flujos alternativos), con la plantilla del Punto 03.
 
 ### Ejercicio 1: La Tienda Online "CyberShop" (Carrito de Compra)
 
@@ -136,7 +136,7 @@ Al finalizar la consulta, se genera el cobro. **"Cobrar Consulta"** puede hacers
 
 *Instrucciones:* Dibuja el diagrama de actividad (inicio, acciones, decisiones, bifurcaciones/unión, carriles y señales) para cada proceso. Usa `flowchart TD` en Mermaid. Recuerda del Punto 06: un rombo es una **decisión** (una sola rama continúa), una barra es una **bifurcación** (todas las ramas continúan en paralelo) y los carriles (`subgraph`) reparten quién hace cada cosa.
 
-> 💡 **Consejo:** los cinco ejercicios traen su **solución de ejemplo** en `ejemplos/resueltas/NN/solucion.md`. Intenta dibujar el tuyo antes de abrirla.
+> 💡 **Consejo:** los cinco ejercicios traen su **solución de ejemplo** en `ejemplos/NN/solucion.md`. Intenta dibujar el tuyo antes de abrirla.
 
 ### Ejercicio 11: Compra online con carriles
 
