@@ -1,23 +1,29 @@
+# Práctica 2: preguntas de investigación y desarrollo
 
-### Preguntas de Investigación y Desarrollo (I+D)
+> 💡 **Punto de partida:** Un test te dice qué sabes; estas preguntas te obligan a decidir qué harías tú en un proyecto real. No hay una única respuesta correcta: hay respuestas bien argumentadas.
 
-1.  **Optimización de la generación de código mediante herramientas CASE:** ¿Cómo facilita el uso de herramientas como **StarUML** la transición del diseño dinámico a la implementación real en **C#**, y qué ventajas ofrece la generación automática de esqueletos de clases frente al picado de código manual?.
+**Instrucciones:** elige 4 de las 10 preguntas, investígalas (apuntes, documentación oficial o un pequeño experimento en Mermaid o C#) y redacta una respuesta de 5-10 líneas con un ejemplo. Cita el Punto del temario que te haya servido de base.
 
-2.  **Desacoplamiento de la Interfaz de Usuario (UI) en la lógica de negocio:** Analiza por qué la **abstracción del caso de uso** y su independencia de la interfaz son críticas para el desarrollo multiplataforma. ¿Cómo afecta el redactar narrativas sin mencionar elementos de UI (como "botones") a la escalabilidad del sistema?.
+## Preguntas de investigación y desarrollo (I+D)
 
-3.  **Refactorización de patrones "Anti-Gestionar" en sistemas complejos:** Investiga cómo la descomposición de un caso de uso genérico como **"Gestionar Productos"** en acciones atómicas (Eliminar, Actualizar, etc.) mejora la definición de **Requisitos Funcionales (RF)** y facilita la creación de métodos específicos en el diagrama de clases.
+1. **Optimización de la generación de código mediante herramientas CASE:** ¿cómo facilita el uso de herramientas como **StarUML** la transición del diseño dinámico a la implementación real en **C#**, y qué ventajas ofrece la generación automática de esqueletos de clases frente al picado de código manual?
 
-4.  **Gestión de estados complejos mediante el Patrón State vs. Enumerados:** Compara la implementación del ciclo de vida de un objeto (como un "Pedido") utilizando un simple **enum** frente al **Patrón de Diseño State** en C#. ¿En qué escenarios de I+D es preferible una estructura sobre la otra para mantener la coherencia del sistema?.
+2. **Desacoplamiento de la interfaz de usuario (UI) en la lógica de negocio:** analiza por qué la **abstracción del caso de uso** y su independencia de la interfaz son críticas para el desarrollo multiplataforma. ¿Cómo afecta el redactar narrativas sin mencionar elementos de UI (como «botones») a la escalabilidad del sistema?
 
-5.  **Impacto de las Reglas de Trazabilidad en la reducción de deuda técnica:** ¿De qué manera el cumplimiento estricto de la **"Regla de la Existencia"** (donde cada mensaje en secuencia debe ser un método en clases) previene la aparición de "Código Espagueti" y métodos huérfanos durante la fase de desarrollo?.
+3. **Refactorización de patrones «anti-Gestionar» en sistemas complejos:** investiga cómo la descomposición de un caso de uso genérico como **«Gestionar Productos»** en acciones atómicas (eliminar, actualizar, etc.) mejora la definición de **requisitos funcionales (RF)** y facilita la creación de métodos específicos en el diagrama de clases.
 
-6.  **Modelado de interacciones con sistemas externos y APIs:** Tomando como base el ejemplo de **PayPal**, investiga los desafíos de diseñar flujos de secuencia donde un **Actor Externo** tiene el control de una parte del proceso. ¿Cómo deben gestionarse las excepciones técnicas cuando la API externa no responde según lo previsto en la narrativa?.
+4. **Gestión de estados complejos mediante el patrón State vs. enumerados:** compara la implementación del ciclo de vida de un objeto (como un «Pedido») utilizando un simple **enum** frente al **patrón de diseño State** en C#. ¿En qué escenarios de I+D es preferible una estructura sobre la otra para mantener la coherencia del sistema?
 
-7.  **Automatización de la documentación técnica con Mermaid:** Evalúa la eficiencia de utilizar **Mermaid** como herramienta de "Diagram as Code". ¿Cómo mejora la mantenibilidad de la documentación de comportamiento el hecho de que los diagramas de secuencia y estados se almacenen en archivos de texto simple (Markdown)?.
+5. **Impacto de las reglas de trazabilidad en la reducción de deuda técnica:** ¿de qué manera el cumplimiento estricto de la **«regla de la existencia»** (donde cada mensaje en secuencia debe ser un método en clases) previene la aparición de «código espagueti» y métodos huérfanos durante la fase de desarrollo?
 
-8.  **Formalización de flujos de excepción y puntos de retorno:** En el diseño de sistemas críticos, ¿cómo influye la definición precisa de los **puntos de retorno al flujo principal** en las excepciones de un caso de uso para evitar estados inconsistentes en la base de datos?.
+6. **Modelado de interacciones con sistemas externos y APIs:** tomando como base el ejemplo de **PayPal**, investiga los desafíos de diseñar flujos de secuencia donde un **actor externo** tiene el control de una parte del proceso. ¿Cómo deben gestionarse las excepciones técnicas cuando la API externa no responde según lo previsto en la narrativa?
 
-9.  **Validación de lógica de negocio mediante Guardas y Acciones:** Investiga cómo las **Guardas [condición]** en los diagramas de estados y de secuencia se traducen directamente en **sentencias IF** en C#. ¿Cómo asegura esta correspondencia que el software respete las reglas de negocio definidas en la fase de análisis?.
+7. **Automatización de la documentación técnica con Mermaid:** evalúa la eficiencia de utilizar **Mermaid** como herramienta de *diagram as code*. ¿Cómo mejora la mantenibilidad de la documentación de comportamiento el hecho de que los diagramas de secuencia y estados se almacenen en archivos de texto simple (Markdown)?
 
-10. **Implementación de operaciones CRUD mediante Diagramas de Interacción:** Explora el flujo técnico de un repositorio (como `ProductoRepository`) al ejecutar una operación de **GetById o Update**. ¿Cómo ayuda el uso de fragmentos **ALT** y **mensajes de retorno** a visualizar la lógica de manejo de errores antes de la codificación?.
+8. **Formalización de flujos de excepción y puntos de retorno:** en el diseño de sistemas críticos, ¿cómo influye la definición precisa de los **puntos de retorno al flujo principal** en las excepciones de un caso de uso para evitar estados inconsistentes en la base de datos?
 
+9. **Validación de lógica de negocio mediante guardas y acciones:** investiga cómo las **guardas [condición]** en los diagramas de estados y de secuencia se traducen directamente en **sentencias if** en C#. ¿Cómo asegura esta correspondencia que el software respete las reglas de negocio definidas en la fase de análisis?
+
+10. **Implementación de operaciones CRUD mediante diagramas de interacción:** explora el flujo técnico de un repositorio (como `ProductoRepository`) al ejecutar una operación de **GetById o Update**. ¿Cómo ayuda el uso de fragmentos **alt** y **mensajes de retorno** a visualizar la lógica de manejo de errores antes de la codificación?
+
+> 💡 **Consejo:** la pregunta 4 es la más útil para tus proyectos: la respuesta corta es «enum si los estados y transiciones son simples y fijos; patrón State si cada estado tiene comportamiento propio y crecerá». Argumenta con un ejemplo de tu solución de `GestionAcademica`.

@@ -1,4 +1,8 @@
-### Cuestionario de Diagramas de Comportamiento UML
+# Práctica 1: test de autoevaluación
+
+> 💡 **Punto de partida:** ¿De verdad has interiorizado los diagramas de comportamiento o solo los has leído? Este test de 50 preguntas tipo test lo comprueba en 10 minutos.
+
+**Instrucciones:** marca una sola opción por pregunta sin mirar los apuntes. Cuando termines, corrige con la [clave de respuestas](#clave-de-respuestas) que hay al final y vuelve a los Puntos del temario donde falles: el número de pregunta te dice qué bloque repasar.
 
 **1. ¿Qué aspecto del software modelan los diagramas de comportamiento?**
 A) La estructura estática y los atributos de las clases.
@@ -154,7 +158,7 @@ D) Que el objeto está esperando una respuesta.
 A) Crear un nuevo registro.
 B) Buscar un objeto específico, manejando si existe o no.
 C) Borrar todos los datos de la tabla.
-) Actualizar la contraseña del administrador.
+D) Actualizar la contraseña del administrador.
 
 **27. ¿Qué describe el Diagrama de Estados?**
 A) Los roles de los usuarios en el sistema.
@@ -212,7 +216,7 @@ D) En la licencia del software.
 
 **36. ¿Qué representa cada línea de vida en un diagrama de secuencia según la "Regla de la Participación"?**
 A) Una línea de código en C#.
-) Una instancia de una clase definida en el diagrama de clases.
+B) Una instancia de una clase definida en el diagrama de clases.
 C) Un requisito funcional del cliente.
 D) Un minuto de ejecución del programa.
 
@@ -299,4 +303,27 @@ A) Copyright restringido.
 B) Creative Commons Reconocimiento-NoComercial-CompartirIgual.
 C) Licencia MIT.
 D) Dominio Público.
+
+
+## Clave de respuestas
+
+> ⚠️ **Advertencia:** corrige solo cuando hayas terminado. Si una pregunta te falla, vuelve al punto que indica la tabla: ahí está la explicación.
+
+1-C · 2-B · 3-B · 4-B · 5-C · 6-B · 7-C · 8-B · 9-A · 10-C
+11-B · 12-B · 13-C · 14-A · 15-B · 16-C · 17-B · 18-B · 19-B · 20-B
+21-B · 22-B · 23-B · 24-C · 25-C · 26-B · 27-B · 28-C · 29-B · 30-B
+31-B · 32-A · 33-B · 34-B · 35-B · 36-B · 37-B · 38-C · 39-B · 40-B
+41-B · 42-C · 43-C · 44-B · 45-B · 46-B · 47-B · 48-B · 49-B · 50-B
+
+**Qué repasar según el bloque de preguntas:**
+
+| Preguntas | Bloque | Punto del temario |
+|-----------|--------|-------------------|
+| 1–5 | Qué es el comportamiento, mensaje y Mermaid | [Punto 01](../01-introduccion.md) |
+| 6–15 | Casos de uso: actores, límites, include/extend | [Punto 02](../02-casos-uso.md) |
+| 16–18 | Narrativa: pre y postcondiciones, excepciones | [Punto 03](../03-documentacion-casos-uso.md) |
+| 19–26 | Secuencia: líneas de vida, alt, loop, creación y destrucción | [Punto 04](../04-secuencia.md) |
+| 27–32, 47, 49 | Estados: inicial/final, guardas, acciones, sub-estados | [Punto 05](../05-estados.md) |
+| 33–37, 48 | Trazabilidad: las 4 reglas de oro | [Punto 07](../07-trazabilidad.md) |
+| 38–46, 50 | Herramientas, licencia y repaso general | [Punto 01](../01-introduccion.md) y [Punto 08](../08-resumen.md) |
 
