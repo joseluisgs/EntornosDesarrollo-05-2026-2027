@@ -1,4 +1,4 @@
-﻿# Práctica 1: test de autoevaluación
+﻿# Práctica 1: test de conocimientos
 
 > 💡 **Punto de partida:** ¿De verdad has interiorizado los diagramas de comportamiento o solo los has leído? Este test de 50 preguntas tipo test lo comprueba en 10 minutos.
 
@@ -304,25 +304,3 @@ B) `classDiagram`.
 C) `flowchart TD`.
 D) `stateDiagram-v2`.
 
-## Clave de respuestas
-
-> ⚠️ **Advertencia:** corrige solo cuando hayas terminado. Si una pregunta te falla, vuelve al punto que indica la tabla: ahí está la explicación.
-
-1-C · 2-B · 3-B · 4-B · 5-C · 6-B · 7-C · 8-B · 9-A · 10-C
-11-B · 12-B · 13-C · 14-A · 15-B · 16-C · 17-B · 18-B · 19-B · 20-B
-21-B · 22-B · 23-B · 24-C · 25-C · 26-B · 27-B · 28-C · 29-B · 30-B
-31-B · 32-A · 33-B · 34-B · 35-B · 36-B · 37-B · 38-C · 39-B · 40-B
-41-B · 42-C · 43-C · 44-B · 45-B · 46-B · 47-B · 48-A · 49-B · 50-C
-
-**Qué repasar según el bloque de preguntas:**
-
-| Preguntas | Bloque | Punto del temario |
-|-----------|--------|-------------------|
-| 1–5 | Qué es el comportamiento, mensaje y Mermaid | [Punto 01](../01-introduccion.md) |
-| 6–15 | Casos de uso: actores, límites, include/extend | [Punto 02](../02-casos-uso.md) |
-| 16–18 | Narrativa: pre y postcondiciones, excepciones | [Punto 03](../03-documentacion-casos-uso.md) |
-| 19–26 | Secuencia: líneas de vida, alt, loop, creación y destrucción | [Punto 04](../04-secuencia.md) |
-| 27–32 | Estados: inicial/final, guardas, acciones, sub-estados | [Punto 05](../05-estados.md) |
-| 33–37 | Trazabilidad: las 4 reglas de oro | [Punto 07](../07-trazabilidad.md) |
-| 38–41, 43–45 | Herramientas y repaso general | [Punto 01](../01-introduccion.md) y [Punto 08](../08-resumen.md) |
-| 46–50 | Actividades: bifurcación, swimlanes, señales, Mermaid | [Punto 06](../06-actividades.md) |
