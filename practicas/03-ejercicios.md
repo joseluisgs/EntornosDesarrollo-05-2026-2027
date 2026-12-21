@@ -34,14 +34,11 @@
     - [Ejercicio 30: Lavadora](#ejercicio-30-lavadora)
 - [Parte 5: Ejemplos de CRUD (Para practicar)](#parte-5-ejemplos-de-crud-para-practicar)
 
-
 ---
 
 # Parte 1: Diagramas de Casos de Uso (10 Ejercicios)
 
 *Instrucciones:* Para cada ejercicio, identifica los **Actores**, los **Casos de Uso** y las relaciones **<<include>>** (obligatorio/siempre ocurre) y **<<extend>>** (opcional/excepción). Dibuja el diagrama correspondiente.
-
-> 💡 **Consejo:** los ejercicios 1 y 3 traen una **solución de ejemplo** comentada. El resto son para que los dibujes tú: cuando termines, compara con el de un compañero y discutid las diferencias, que es donde se aprende.
 
 ### Ejercicio 1: La Tienda Online "CyberShop" (Carrito de Compra)
 
@@ -49,52 +46,6 @@ Una empresa de e-commerce necesita modelar su proceso de ventas. Cualquier usuar
 Para realizar la compra, el sistema **siempre** debe **"Verificar Stock"** de los productos. Además, durante la compra, si el cliente tiene un cupón promocional, puede **"Aplicar Descuento"** (esto no pasa siempre).
 El pago se realiza dentro del proceso de compra, pero puede fallar. Si el pago es con tarjeta de crédito, el sistema conecta con una pasarela externa.
 Existe un **Administrador** que puede gestionar el catálogo (CRUD de productos) y bloquear usuarios fraudulentos.
-
-**✅ Solución de ejemplo (Ejercicio 1):**
-
-- **Actores:** Visitante (consulta el catálogo), Cliente registrado (compra), Administrador (catálogo y bloqueos) y Pasarela de pago (actor externo, sistema).
-- **Casos de uso:** Buscar producto, Realizar compra, Verificar stock, Aplicar descuento, Pagar, Gestionar catálogo y Bloquear usuario.
-- **Relaciones:** `Verificar stock` y `Pagar` son **include** de `Realizar compra` (siempre ocurren); `Aplicar descuento` es un **extend** (solo si el cliente tiene cupón).
-
-**Diagrama de casos de uso:**
-
-```mermaid
-graph LR
-    Visitante["Visitante"]
-    Cliente["Cliente registrado"]
-    Admin["Administrador"]
-    Pasarela["Pasarela de pago"]
-
-    subgraph CyberShop["CyberShop"]
-        Buscar((Buscar producto))
-        Comprar((Realizar compra))
-        Stock((Verificar stock))
-        Descuento((Aplicar descuento))
-        Pagar((Pagar))
-        Catalogo((Gestionar catalogo))
-        Bloquear((Bloquear usuario))
-    end
-
-    Visitante --> Buscar
-    Cliente --> Comprar
-    Comprar -.->|include| Stock
-    Descuento -.->|extend| Comprar
-    Comprar -.->|include| Pagar
-    Pagar --> Pasarela
-    Admin --> Catalogo
-    Admin --> Bloquear
-
-    style Visitante fill:#607D8B,color:#fff
-    style Cliente fill:#4CAF50,color:#fff
-    style Admin fill:#FF9800,color:#fff
-    style Pasarela fill:#607D8B,color:#fff
-    style Comprar fill:#2196F3,color:#fff
-    style Stock fill:#9C27B0,color:#fff
-    style Descuento fill:#f44336,color:#fff
-    style Pagar fill:#2196F3,color:#fff
-```
-
-> ⚠️ **Advertencia:** la flecha de `extend` va del caso que amplía **al caso base** (`Aplicar descuento → Realizar compra`), justo al revés que la de `include`. Es el error más habitual en los exámenes.
 
 ### Ejercicio 2: Gestión de Fincas "La Urbana" (CRUD Completo)
 
@@ -112,49 +63,6 @@ Para sacar dinero, el sistema **siempre** debe **"Validar PIN"** y **"Comprobar 
 Si el cliente introduce mal el PIN tres veces, el sistema ejecutará la acción **"Retener Tarjeta"** (esto es una extensión de la validación).
 El cliente también puede **"Realizar Transferencia"** y **"Consultar Movimientos"**. Todas estas operaciones requieren, por seguridad, **"Validar PIN"**.
 Un **Técnico de Mantenimiento** puede acceder al cajero para **"Reponer Billetes"** y **"Reiniciar Sistema"**, pero requiere una autenticación especial mediante llave física.
-
-**✅ Solución de ejemplo (Ejercicio 3):**
-
-- **Actores:** Cliente bancario, Técnico de mantenimiento y Banco (actor externo que valida el PIN).
-- **Casos de uso:** Sacar dinero, Validar PIN, Comprobar saldo, Retener tarjeta, Realizar transferencia, Consultar movimientos, Reponer billetes y Reiniciar sistema.
-- **Relaciones:** `Validar PIN` es **include** de todas las operaciones del cliente; `Retener tarjeta` es un **extend** de la validación (solo cuando falla tres veces).
-
-**Diagrama de casos de uso:**
-
-```mermaid
-graph LR
-    Cliente["Cliente bancario"]
-    Tecnico["Tecnico de mantenimiento"]
-
-    subgraph Cajero["Cajero automatico"]
-        Sacar((Sacar dinero))
-        PIN((Validar PIN))
-        Saldo((Comprobar saldo))
-        Retener((Retener tarjeta))
-        Transferir((Realizar transferencia))
-        Movimientos((Consultar movimientos))
-        Reponer((Reponer billetes))
-        Reiniciar((Reiniciar sistema))
-    end
-
-    Cliente --> Sacar
-    Cliente --> Transferir
-    Cliente --> Movimientos
-    Sacar -.->|include| PIN
-    Sacar -.->|include| Saldo
-    Retener -.->|extend| PIN
-    Transferir -.->|include| PIN
-    Movimientos -.->|include| PIN
-    Tecnico --> Reponer
-    Tecnico --> Reiniciar
-
-    style Cliente fill:#4CAF50,color:#fff
-    style Tecnico fill:#607D8B,color:#fff
-    style Sacar fill:#2196F3,color:#fff
-    style PIN fill:#9C27B0,color:#fff
-    style Retener fill:#f44336,color:#fff
-    style Saldo fill:#9C27B0,color:#fff
-```
 
 ### Ejercicio 4: Sistema de Puntos de Información Universitaria (PIU)
 
@@ -220,8 +128,6 @@ Al finalizar la consulta, se genera el cobro. **"Cobrar Consulta"** puede hacers
 
 *Instrucciones:* Para los siguientes escenarios (basados en los diagramas anteriores), redacta el **Flujo de Eventos** (Escenario Principal y Flujos Alternativos/Excepciones).
 
-> 💡 **Consejo:** el ejercicio 13 incluye una **solución de ejemplo** con la plantilla completa del Punto 03 (ID, actores, precondiciones, postcondiciones, flujo principal y alternativos). Úsala como molde para los demás.
-
 ### Ejercicio 11: Descripción de "Realizar Compra" (Tienda Online)
 
 Detalla los pasos desde que el usuario pulsa "Comprar" en el carrito hasta que sale el mensaje de éxito.
@@ -238,34 +144,6 @@ Detalla cómo un inquilino alquila un piso.
 Detalla la interacción física y del sistema.
 
 * *Pistas:* Introducir tarjeta, pedir PIN, validar PIN, pedir monto, validar saldo, entregar dinero, imprimir ticket. Excepción: PIN incorrecto 3 veces.
-
-**✅ Solución de ejemplo (Ejercicio 13):**
-
-- **ID:** CU-013
-- **Nombre:** Retirar efectivo
-- **Actores:** Cliente bancario (primario), Banco (secundario, valida el PIN).
-- **Precondiciones:** el cajero está operativo y tiene billetes; el cliente posee una tarjeta válida.
-- **Postcondiciones:** el cliente recibe el efectivo, el saldo de su cuenta se actualiza y se imprime el ticket.
-
-**Flujo principal:**
-
-1. El cliente introduce la tarjeta en el cajero.
-2. El sistema pide el PIN.
-3. El cliente teclea el PIN y el sistema lo valida.
-4. El sistema muestra las operaciones y el cliente elige «Retirar efectivo».
-5. El cliente indica la cantidad.
-6. El sistema comprueba que hay saldo y que el cajero puede entregar esa cantidad.
-7. El sistema entrega el dinero y actualiza el saldo.
-8. El sistema imprime el ticket y devuelve la tarjeta.
-
-**Flujo alternativo A (PIN incorrecto):**
-
-- 3a. Si el PIN no es válido, el sistema muestra el error y pide que se repita (hasta 3 intentos).
-- 3b. Tras el tercer intento fallido, el sistema **retiene la tarjeta** y termina el caso de uso sin alcanzar la postcondición.
-
-**Flujo alternativo B (saldo insuficiente o importe no disponible):**
-
-- 6a. Si no hay saldo suficiente o el cajero no tiene billetes de esa cantidad, el sistema avisa y el cliente puede teclear otra cantidad o cancelar.
 
 ### Ejercicio 14: Descripción de "Instalación de PIU" (Universidad)
 El Administrador decide poner un punto de información en una facultad.
@@ -290,32 +168,6 @@ Escenario: Comprar una Coca-Cola que vale 1€. El usuario inserta dos monedas d
 * *Actores:* Usuario, Máquina.
 *Mensajes:* Insertar moneda, mostrar saldo actual, seleccionar producto, dispensar producto, devolver cambio (si procede).
 
-**✅ Solución de ejemplo (Ejercicio 16):**
-
-Fíjate en tres detalles: los mensajes de retorno son discontinuos (`-->>`), el `alt` separa el camino feliz del error y el `opt` solo aparece cuando de verdad hay cambio que devolver.
-
-```mermaid
-sequenceDiagram
-    actor U as Usuario
-    participant M as Maquina
-    U->>M: insertarMoneda(0.50)
-    M-->>U: mostrarSaldo(0.50)
-    U->>M: insertarMoneda(0.50)
-    M-->>U: mostrarSaldo(1.00)
-    U->>M: seleccionarProducto(refresco)
-    alt hay stock y saldo suficiente
-        M->>M: dispensarProducto()
-        M-->>U: entregarRefresco()
-        opt el importe pagado supera el precio
-            M-->>U: devolverCambio()
-        end
-    else sin stock o saldo insuficiente
-        M-->>U: mostrarError("No disponible")
-    end
-```
-
-
-
 ### Ejercicio 17: Partida de "Las Siete y Media"
 Escenario: El jugador pide carta hasta que decide plantarse.
 
@@ -335,31 +187,6 @@ Escenario: Un cliente paga en una tienda.
 
 * *Actores:* Cajero (Persona), Sistema TPV, Banco Externo.
 * *Secuencia:* Cajero introduce monto -> TPV pide tarjeta -> Cliente pasa tarjeta -> TPV solicita PIN -> Cliente introduce PIN -> TPV envía datos al Banco -> Banco valida -> Banco responde OK -> TPV imprime ticket.
-
-**✅ Solución de ejemplo (Ejercicio 19):**
-
-Aquí el `alt` modela la autorización del banco: el mismo fragmento cubre el pago aceptado y el rechazado, que es justo lo que el cajero debe manejar sin romperse.
-
-```mermaid
-sequenceDiagram
-    actor C as Cajero
-    actor Cli as Cliente
-    participant T as TPV
-    participant B as Banco externo
-    C->>T: introducirMonto(45.90)
-    T->>Cli: solicitarTarjeta()
-    Cli->>T: pasarTarjeta()
-    T->>Cli: solicitarPIN()
-    Cli->>T: introducirPIN()
-    T->>B: autorizar(tarjeta, PIN, monto)
-    alt el banco autoriza
-        B-->>T: OK
-        T->>C: imprimirTicket()
-    else el banco rechaza
-        B-->>T: DENEGADO
-        T-->>C: mostrarError("Pago rechazado")
-    end
-```
 
 ### Ejercicio 20: Alquiler de Película Online
 
@@ -405,56 +232,15 @@ Escenario: Socio devuelve libro tarde.
 
 *Instrucciones:* Dibuja el diagrama de máquina de estados (estados, transiciones, eventos, condiciones de guarda) para los siguientes objetos.
 
-> 💡 **Consejo:** los cinco ejercicios traen su **solución de ejemplo** en Mermaid. Tápala, dibuja la tuya en papel y después compara: si te falta una transición, pregúntate qué evento la dispara.
-
 ### Ejercicio 26: Ciclo de Vida de una Multa de Tráfico
 Estados: **Impuesta**, **Comunicada**, **Notificada**, **Recurrida**, **Confirmada**, **Anulada**, **Cobrada**, **En Embargo**.
 
 * Eventos clave: Enviar notificación, Acuse de recibo, Rechazo notificación, Paso de 30 días, Recurso recibido, Pago realizado.
 
-**✅ Solución de ejemplo:**
-
-Observa que una multa puede acabar en tres estados finales distintos (Anulada, Cobrada) y que el rechazo de la notificación también la da por notificada: por eso hay dos flechas hacia `Notificada`.
-
-```mermaid
-stateDiagram-v2
-    [*] --> Impuesta
-    Impuesta --> Comunicada: enviar notificacion
-    Comunicada --> Notificada: acuse de recibo
-    Comunicada --> Notificada: rechazo de notificacion
-    Notificada --> Recurrida: recurso recibido
-    Recurrida --> Confirmada: recurso desestimado
-    Recurrida --> Anulada: recurso estimado
-    Notificada --> Cobrada: pago realizado
-    Confirmada --> Cobrada: pago realizado
-    Notificada --> EnEmbargo: pasan 30 dias sin pago
-    EnEmbargo --> Cobrada: embargo ejecutado
-    Anulada --> [*]
-    Cobrada --> [*]
-```
-
 ### Ejercicio 27: Ciclo de Vida de una Mesa de Restaurante
 Estados: **Libre**, **Reservada**, **Ocupada**, **Pidiendo**, **En espera comida**, **Servidos**, **Esperando cuenta**, **Pagando**.
 
 * Transición temporal: Si está Reservada y pasan 20 min sin aparecer -> pasa a Libre.
-
-**✅ Solución de ejemplo:**
-
-La transición temporal se modela como una transición normal cuyo evento es «pasan 20 minutos»: un evento puede ser un temporizador, no solo un clic.
-
-```mermaid
-stateDiagram-v2
-    [*] --> Libre
-    Libre --> Reservada: reservar
-    Reservada --> Ocupada: llega el cliente
-    Reservada --> Libre: pasan 20 min sin aparecer
-    Ocupada --> Pidiendo: tomar la comanda
-    Pidiendo --> EnEsperaComida: enviar a cocina
-    EnEsperaComida --> Servidos: platos servidos
-    Servidos --> EsperandoCuenta: pedir la cuenta
-    EsperandoCuenta --> Pagando: cobrar
-    Pagando --> Libre: fin del servicio
-```
 
 ### Ejercicio 28: Estados de un Pedido Online
 
@@ -469,43 +255,10 @@ El mensajero intenta entrega:
 * Si ausente -> **Incidencia**. (Puede volver a Enviado).
 El usuario puede **Cancelar** si está en Pagado o Preparación, pasando a **Cancelado** (Final).
 
-**✅ Solución de ejemplo:**
-
-`Incidencia` no es un estado final: es un bucle que devuelve el pedido a `Enviado` en el siguiente intento de entrega.
-
-```mermaid
-stateDiagram-v2
-    [*] --> Carrito
-    Carrito --> Pagado: pagar
-    Pagado --> EnPreparacion: el almacen prepara
-    EnPreparacion --> Enviado: sale del almacen
-    Enviado --> Entregado: entrega con exito
-    Enviado --> Incidencia: destinatario ausente
-    Incidencia --> Enviado: reintentar entrega
-    Pagado --> Cancelado: cancelar
-    EnPreparacion --> Cancelado: cancelar
-    Entregado --> [*]
-    Cancelado --> [*]
-```
-
 ### Ejercicio 29: Reloj Digital (Modos)
 Estados principales (Modos): **Visualizar Hora**, **Modificar Hora**, **Modificar Minutos**.
 Transiciones disparadas por el **Botón A**.
 Acciones internas disparadas por el **Botón B** (incrementar dígito).
-
-**✅ Solución de ejemplo:**
-
-Aquí el «evento» es el botón y la «acción» es lo que ocurre al cambiar: la diagonal `/` separa evento de acción (`botón B / incrementar hora`).
-
-```mermaid
-stateDiagram-v2
-    [*] --> VisualizarHora
-    VisualizarHora --> ModificarHora: boton A
-    ModificarHora --> ModificarMinutos: boton A
-    ModificarMinutos --> VisualizarHora: boton A
-    ModificarHora --> ModificarHora: boton B / incrementar hora
-    ModificarMinutos --> ModificarMinutos: boton B / incrementar minutos
-```
 
 ### Ejercicio 30: Lavadora
 
@@ -513,29 +266,6 @@ Objeto: **Lavadora**.
 Estados: **Apagada**, **En Espera** (Encendida), **Llenando Agua**, **Lavando**, **Drenando**, **Centrifugando**, **Fin**.
 Transiciones automáticas por temporizador entre las fases de lavado.
 Botón de "Pausa" que lleva al estado **Pausado** desde cualquier estado activo, y "Reanudar" que devuelve al historial.
-
-**✅ Solución de ejemplo:**
-
-`Pausado` es el caso típico de estado que se alcanza desde varios estados (por eso salen tantas flechas hacia él); al reanudar se vuelve a un estado seguro y no exactamente al anterior.
-
-```mermaid
-stateDiagram-v2
-    [*] --> Apagada
-    Apagada --> EnEspera: encender
-    EnEspera --> Llenando: iniciar
-    Llenando --> Lavando: nivel de agua alcanzado
-    Lavando --> Drenando: fin del tiempo de lavado
-    Drenando --> Centrifugando: tambor vacio
-    Centrifugando --> Fin: fin del tiempo
-    Fin --> EnEspera: abrir la puerta
-    EnEspera --> Pausado: pausa
-    Llenando --> Pausado: pausa
-    Lavando --> Pausado: pausa
-    Drenando --> Pausado: pausa
-    Centrifugando --> Pausado: pausa
-    Pausado --> EnEspera: reanudar
-    EnEspera --> Apagada: apagar
-```
 
 ---
 
