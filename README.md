@@ -17,13 +17,6 @@ UD05. Diseño OO: Desarrollo OO y UML: Diagramas de Comportamiento. 1DAW. Curso 
 8. [Resumen y conclusiones](08-resumen.md)
 
 
-## Prácticas
-
-1. [Test de la unidad](practicas/01-test.md)
-2. [Cuestionario](practicas/02-cuestionario.md)
-3. [Ejercicios](practicas/03-ejercicios.md)
-
-
 ## Contenido en Youtube
 
 - [Resumen](#)
@@ -32,7 +25,7 @@ UD05. Diseño OO: Desarrollo OO y UML: Diagramas de Comportamiento. 1DAW. Curso 
 
 ## Presentaciones
 
-- Presentación PDF ([tema claro](#), [tema oscuro](~#~))
+- Presentación PDF ([tema claro](./presentaciones/UD05-claro.pdf), [tema oscuro](./presentaciones/UD05-oscuro.pdf))
 
 ## Resultados de Aprendizaje y Criterios de Evaluación
 
