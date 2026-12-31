@@ -15,6 +15,7 @@
     - [6. Código completo: clase ProductoRepository](#6-código-completo-clase-productorepository)
   - [4.6. Ejemplo de carrito de compra](#46-ejemplo-de-carrito-de-compra)
     - [Fragmentos par y opt: paralelo y opción](#fragmentos-par-y-opt-paralelo-y-opción)
+  - [4.7. Cómo se modela un error en la secuencia](#47-cómo-se-modela-un-error-en-la-secuencia)
 
 
 # 4. Diagramas de interacción: secuencia (Sequence diagram)
@@ -777,6 +778,31 @@ sequenceDiagram
 > ⚠️ **Advertencia:** No mezcles `alt` con `par`. `alt` es exclusivo (solo se ejecuta una rama) y `par` es simultáneo (se ejecutan todas); usar uno donde toca el otro hace que el diagrama mienta sobre lo que hará el código.
 
 > 💡 **Consejo:** Etiqueta siempre el `par` y el `opt` con la razón de ser del fragmento ("enviar correo", "cupón introducido"), no con un genérico "opcional". Quien lea el diagrama debe entender el porqué sin preguntar.
+
+## 4.7. Cómo se modela un error en la secuencia
+
+Un flujo puede terminar mal, y el diagrama tiene que contarlo: el error no es un pie de página, es **un mensaje más**. En este curso el error vuelve como dato (el patrón `Result` del ejemplo de gestión académica), así que se dibuja como un retorno normal cuyo valor es el error:
+
+```mermaid
+sequenceDiagram
+    participant P as Programa
+    participant S as Servicio
+    participant R as Repositorio
+    P->>S: GetById(999)
+    S->>R: GetById(999)
+    alt Existe
+        R-->>S: persona
+        S-->>P: Persona
+    else No existe
+        R-->>S: null
+        S-->>P: PersonaError.PersonaNoExiste
+    end
+    Note over P: el menú pinta el Código y el Mensaje del error
+```
+
+> 📝 **Nota:** si trabajas con la versión de excepciones, el mensaje se etiqueta `<<throw>>` y hay que dibujar también quién lo captura con `<<catch>>`; si nadie lo atrapa, el flujo se corta ahí mismo.
+
+> ⚠️ **Advertencia:** un diagrama que solo dibuja el camino feliz miente sobre el sistema. Si el enunciado dice «si el DNI no existe», esa rama tiene que estar en el dibujo: es la que el programador tendrá que implementar.
 
 📌 **Ejemplo real:** Cuando inicias sesión en Netflix, el cliente envía tus credenciales al servidor (mensaje síncrono), el servidor consulta la base de datos y el `alt` decide entre cargar el perfil o devolver un error de acceso. Si la autenticación va bien, en paralelo se descargan las recomendaciones mientras se recupera el historial de visualización: ese guión, con sus ramas y sus paralelismos, es exactamente un diagrama de secuencia.
 
