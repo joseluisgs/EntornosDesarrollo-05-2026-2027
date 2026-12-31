@@ -19,7 +19,7 @@ UD05. Diseño OO: Desarrollo OO y UML: Diagramas de Comportamiento. 1DAW. Curso 
 
 ## Contenido en Youtube
 
-- [Resumen](#)
+- [Resumen]()
 - [Lista de reproducción](https://www.youtube.com/playlist?list=PLIaRVRNDWeMA)
 
 
