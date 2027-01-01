@@ -48,7 +48,7 @@ Elementos que deben aparecer (código en la práctica 6 de Programación):
 - `Alumno` como clase base con `Id`, `Dni`, `NombreCompleto` y `Nota`.
 - `AlumnoOrdinario` y `AlumnoLibre` como subclases, cada una con **sus propios** datos (`Centro` y `Curso`; `Sede` y `FechaExamen`).
 - El repositorio `IRepositorioAlumnos` con sus operaciones CRUD, su implementación y el validador.
-- La jerarquía de errores `AlumnoError` con sus hojas (`AlumnoNoExiste`, `DniDuplicado`, `ErroresValidacion`, `TipoNoSoportado`).
+- La jerarquía de errores `AlumnoError` **`closed`** (no `abstract`: el compilador obliga a manejar cada hoja) con sus hojas (`AlumnoNoExiste`, `DniDuplicado`, `ErroresValidacion`, `TipoNoSoportado`).
 
 **Pistas:**
 

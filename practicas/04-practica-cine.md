@@ -52,7 +52,7 @@ Elementos que deben aparecer (el código real está en `23-CineResult`, de Progr
 - `Posicion` (fila, columna), `Butaca` (posición y estado), `Entrada` (butaca, fecha, precio) e `Informe`.
 - El estado de la butaca se modela como **unión** `Disponibilidad` con sus tres casos: `Libre`, `Ocupada` y `FueraServicio(motivo)`.
 - `CineService` con sus operaciones: `OcuparButaca`, `LiberarButaca`, `InformeDeSala`, `HayButacaLibre`…
-- La jerarquía de errores `CineError` con sus cuatro hojas: `PosicionInvalida`, `ButacaOcupada`, `ButacaLibre` y `ButacaFueraServicio`.
+- La jerarquía de errores `CineError` con sus cuatro hojas (declárala **`closed`**, no `abstract`: así el compilador obliga a manejar cada hoja): `PosicionInvalida`, `ButacaOcupada`, `ButacaLibre` y `ButacaFueraServicio`.
 
 **Pistas:**
 
