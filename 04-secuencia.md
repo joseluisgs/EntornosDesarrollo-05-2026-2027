@@ -800,6 +800,8 @@ sequenceDiagram
     Note over P: el menú pinta el Código y el Mensaje del error
 ```
 
+> 💡 **Consejo:** la jerarquía de errores se declara **`closed`** (C# 15), no `abstract`: así el compilador comprueba la exhaustividad de los `switch` y, si falta una hoja, te dice cuál es (CS8509) en vez de exigirte un `_` que se traga los errores nuevos.
+
 > 📝 **Nota:** si trabajas con la versión de excepciones, el mensaje se etiqueta `<<throw>>` y hay que dibujar también quién lo captura con `<<catch>>`; si nadie lo atrapa, el flujo se corta ahí mismo.
 
 > ⚠️ **Advertencia:** un diagrama que solo dibuja el camino feliz miente sobre el sistema. Si el enunciado dice «si el DNI no existe», esa rama tiene que estar en el dibujo: es la que el programador tendrá que implementar.
