@@ -800,6 +800,8 @@ sequenceDiagram
     Note over P: el menú pinta el Código y el Mensaje del error
 ```
 
+> 💡 **Consejo:** si la operación no tiene nada que devolver en el éxito («liberar butaca», «vaciar la caché»), el retorno es la forma sin dato: `Result(Exito, PersonaError)`, donde `Exito` es solo un marcador. Nunca devuelvas un `bool` para esto: `false` puede significar «hecho, resultado negativo» («no existía»), el error no estaría en la unión y el `switch` exhaustivo no lo cubriría.
+
 > 💡 **Consejo:** la jerarquía de errores se declara **`closed`** (C# 15), no `abstract`: así el compilador comprueba la exhaustividad de los `switch` y, si falta una hoja, te dice cuál es (CS8509) en vez de exigirte un `_` que se traga los errores nuevos.
 
 > 📝 **Nota:** si trabajas con la versión de excepciones, el mensaje se etiqueta `<<throw>>` y hay que dibujar también quién lo captura con `<<catch>>`; si nadie lo atrapa, el flujo se corta ahí mismo.
